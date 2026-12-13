@@ -336,7 +336,17 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anggota-tim">Anggota Tim</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anggota-tim">👥 Anggota Tim</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#klasifikasi-audio-voice-authenticity-detector-human-vs-ai">1. Klasifikasi Audio — Voice Authenticity Detector (Human vs. AI)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deskripsi-dasar-proyek">Deskripsi Dasar Proyek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tautan-proyek">Tautan Proyek</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#klasifikasi-citra-kerapian-sandal-rapi-vs-berantakan">2. Klasifikasi Citra Kerapian Sandal (Rapi vs. Berantakan)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Deskripsi Dasar Proyek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Tautan Proyek</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -351,15 +361,10 @@ document.write(`
   <section class="tex2jax_ignore mathjax_ignore" id="project-team">
 <h1>Project Team<a class="headerlink" href="#project-team" title="Link to this heading">#</a></h1>
 <p>Assalamualaikum Wr. Wb.</p>
-<p>Halaman ini memuat dokumentasi proyek kelompok kami. Kami mengembangkan dua proyek utama berbasis kecerdasan buatan yang berfokus pada pemrosesan sinyal audio dan visi komputer:</p>
-<ol class="arabic simple">
-<li><p><strong>Klasifikasi Audio (Human vs. AI)</strong><br />
-Proyek ini menggunakan studi kasus identifikasi sumber suara untuk membedakan suara manusia asli dan suara hasil sintesis kecerdasan buatan (AI).</p></li>
-<li><p><strong>Klasifikasi Citra Kerapian Sepatu</strong><br />
-Proyek ini mendeteksi kondisi kerapian sepatu menggunakan dataset citra asli yang kami ambil secara langsung di area Fakultas Teknik, tepatnya di Lantai 2 Gedung Eksakta (Laboratorium Sistem Terdistribusi dan Laboratorium Riset Kecerdasan Komputasional).</p></li>
-</ol>
+<p>Halaman ini memuat dokumentasi ringkas proyek kelompok kami (<strong>Kelompok 4 — Proyek Sains Data IF 5B</strong>) yang berfokus pada pengembangan sistem kecerdasan buatan berbasis <strong>pemrosesan sinyal audio</strong> dan <strong>visi komputer</strong> menggunakan metodologi <strong>CRISP-DM</strong>.</p>
+<hr class="docutils" />
 <section id="anggota-tim">
-<h2>Anggota Tim<a class="headerlink" href="#anggota-tim" title="Link to this heading">#</a></h2>
+<h2>👥 Anggota Tim<a class="headerlink" href="#anggota-tim" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
 <thead>
 <tr class="row-odd"><th class="head text-left"><p>Nama Lengkap</p></th>
@@ -379,7 +384,62 @@ Proyek ini mendeteksi kondisi kerapian sepatu menggunakan dataset citra asli yan
 </tbody>
 </table>
 </div>
-<p>Silakan akses menu di samping untuk melihat detail tahapan, dataset, dan hasil evaluasi dari masing-masing proyek.</p>
+</section>
+<hr class="docutils" />
+<section id="klasifikasi-audio-voice-authenticity-detector-human-vs-ai">
+<h2>1. Klasifikasi Audio — Voice Authenticity Detector (Human vs. AI)<a class="headerlink" href="#klasifikasi-audio-voice-authenticity-detector-human-vs-ai" title="Link to this heading">#</a></h2>
+<p>Proyek ini mengembangkan sistem deteksi keaslian suara untuk membedakan <strong>suara manusia asli (<code class="docutils literal notranslate"><span class="pre">Human</span> <span class="pre">Voice</span></code>)</strong> dan <strong>suara hasil sintesis kecerdasan buatan (<code class="docutils literal notranslate"><span class="pre">AI</span> <span class="pre">Generated</span> <span class="pre">Voice</span></code>)</strong> guna mengantisipasi penyalahgunaan <em>deepfake audio</em>.</p>
+<section id="deskripsi-dasar-proyek">
+<h3>Deskripsi Dasar Proyek<a class="headerlink" href="#deskripsi-dasar-proyek" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Metodologi:</strong> 6 fase <strong>CRISP-DM</strong> (<em>Business Understanding</em> hingga <em>Deployment</em>).</p></li>
+<li><p><strong>Dataset:</strong> 301 file audio <code class="docutils literal notranslate"><span class="pre">.wav</span></code> terstandarisasi (16-bit PCM, 16.000 Hz Mono) yang terdiri dari <strong>150 rekaman suara manusia asli</strong> dan <strong>151 rekaman suara AI</strong>, disegmentasi per 5 detik menjadi <strong>1.582 segmen</strong>.</p></li>
+<li><p><strong>Ekstraksi &amp; Seleksi Fitur:</strong> Mengekstrak <strong>48 fitur akustik</strong> (<em>time-domain</em>, <em>spectral</em>, <em>pitch F0</em>, dan <em>MFCC</em>), lalu diseleksi menjadi <strong>20 fitur terbaik</strong> menggunakan <em>Random Forest Gini Importance</em>.</p></li>
+<li><p><strong>Model &amp; Evaluasi:</strong> Menggunakan arsitektur Deep Learning <strong>1D-CNN (<code class="docutils literal notranslate"><span class="pre">AudioCNN1D</span></code>)</strong> berbasis PyTorch dengan skema <em>leakage-free group split</em>. Pada 345 segmen uji, model mencapai <strong>Akurasi 98,55%</strong>, <strong>F1-Score 98,59%</strong>, <strong>Presisi 99,43%</strong>, dan <strong>Recall 97,77%</strong>.</p></li>
+<li><p><strong>Deployment:</strong> Aplikasi web berbasis <strong>Flask</strong> dan kontainer <strong>Docker Compose</strong> (port <code class="docutils literal notranslate"><span class="pre">2006</span></code>) untuk pengujian unggah file audio (<code class="docutils literal notranslate"><span class="pre">.wav</span></code>/<code class="docutils literal notranslate"><span class="pre">.mp3</span></code>).</p></li>
+</ul>
+</section>
+<section id="tautan-proyek">
+<h3>Tautan Proyek<a class="headerlink" href="#tautan-proyek" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>🌐 <strong>Web Statis (Dokumentasi Jupyter Book):</strong> <a class="reference external" href="https://muhammadainulfuady.github.io/AudioClasification/voices.html">https://muhammadainulfuady.github.io/AudioClasification/voices.html</a></p></li>
+<li><p>💻 <strong>Repository GitHub:</strong> <a class="github reference external" href="https://github.com/muhammadainulfuady/AudioClasification">muhammadainulfuady/AudioClasification</a></p></li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="klasifikasi-citra-kerapian-sandal-rapi-vs-berantakan">
+<h2>2. Klasifikasi Citra Kerapian Sandal (Rapi vs. Berantakan)<a class="headerlink" href="#klasifikasi-citra-kerapian-sandal-rapi-vs-berantakan" title="Link to this heading">#</a></h2>
+<p>Proyek ini mengembangkan sistem visi komputer untuk mendeteksi kondisi kerapian alas kaki/sandal (<strong>Rapi</strong> vs. <strong>Berantakan</strong>) menggunakan dataset citra asli yang diambil secara langsung di area Fakultas Teknik, tepatnya di <strong>Lantai 2 Gedung Eksakta</strong> (Laboratorium Sistem Terdistribusi dan Laboratorium Riset Kecerdasan Komputasional).</p>
+<section id="id1">
+<h3>Deskripsi Dasar Proyek<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Metodologi:</strong> 6 fase <strong>CRISP-DM</strong>.</p></li>
+<li><p><strong>Dataset:</strong> <strong>403 citra asli</strong> yang dibagi secara berstrata menjadi <strong>80% data latih (322 citra)</strong> dan <strong>20% data uji (81 citra)</strong>.</p></li>
+<li><p><strong>Ekstraksi Fitur (18 Fitur Terstandarisasi):</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Warna RGB (6 fitur):</strong> rata-rata dan standar deviasi kanal Merah, Hijau, Biru.</p></li>
+<li><p><strong>Tepi &amp; Orientasi Sudut (5 fitur):</strong> <em>Laplacian variance</em>, <em>edge density</em>, serta entropi dan dominansi orientasi gradien.</p></li>
+<li><p><strong>Tekstur Multi-Arah GLCM (4 fitur):</strong> <em>contrast</em>, <em>homogeneity</em>, <em>energy</em>, dan <em>correlation</em>.</p></li>
+<li><p><strong>Cakupan &amp; Sebaran Spasial Objek (3 fitur):</strong> proporsi area objek dan sebaran spasial X/Y, dilengkapi aturan domain detektor lantai kosong (<code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">2,0%</span></code> rasio objek otomatis diklasifikasikan <strong>Rapi</strong>).</p></li>
+</ol>
+</li>
+<li><p><strong>Model:</strong> Pipeline <code class="docutils literal notranslate"><span class="pre">StandardScaler</span></code> dan <strong>Ensemble Learning (<code class="docutils literal notranslate"><span class="pre">Soft</span> <span class="pre">Voting</span></code>)</strong> (<code class="docutils literal notranslate"><span class="pre">model_sandal_ensemble.pkl</span></code>).</p></li>
+<li><p><strong>Deployment:</strong> Aplikasi web berbasis <strong>Flask</strong> dan kontainer <strong>Docker Compose</strong> (port <code class="docutils literal notranslate"><span class="pre">8032</span></code>) yang mendukung pengujian melalui <strong>Kamera Browser</strong> (dengan kunci otomatis 5 detik saat stabil), <strong>Kamera ESP32-CAM (<code class="docutils literal notranslate"><span class="pre">ShoeSense-CAM</span></code>)</strong>, <strong>Kamera Server Lokal</strong>, serta <strong>Unggah Foto</strong>.</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>Tautan Proyek<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>🌐 <strong>Web Statis (Dokumentasi Jupyter Book):</strong> <a class="reference external" href="https://muhammadainulfuady.github.io/ProjectImageClasification/code/main.html">https://muhammadainulfuady.github.io/ProjectImageClasification/code/main.html</a></p></li>
+<li><p>💻 <strong>Repository GitHub:</strong> <a class="github reference external" href="https://github.com/muhammadainulfuady/ProjectImageClasification">muhammadainulfuady/ProjectImageClasification</a></p></li>
+</ul>
+<hr class="docutils" />
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Silakan klik tautan <strong>Web Statis</strong> di atas untuk melihat rincian kode, grafik eksplorasi, dan hasil evaluasi lengkap dari masing-masing proyek tim.</p>
+</div>
+</section>
 </section>
 </section>
 
@@ -438,7 +498,17 @@ Proyek ini mendeteksi kondisi kerapian sepatu menggunakan dataset citra asli yan
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anggota-tim">Anggota Tim</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anggota-tim">👥 Anggota Tim</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#klasifikasi-audio-voice-authenticity-detector-human-vs-ai">1. Klasifikasi Audio — Voice Authenticity Detector (Human vs. AI)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deskripsi-dasar-proyek">Deskripsi Dasar Proyek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tautan-proyek">Tautan Proyek</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#klasifikasi-citra-kerapian-sandal-rapi-vs-berantakan">2. Klasifikasi Citra Kerapian Sandal (Rapi vs. Berantakan)</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Deskripsi Dasar Proyek</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Tautan Proyek</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
