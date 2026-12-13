@@ -1,6 +1,13 @@
+# Runtime Dashboard Web LULC (Streamlit)
+streamlit>=1.30.0
+pandas>=2.0.0
+pillow>=10.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Dokumentasi Statis (Jupyter Book)
 jupyter-book~=1.0.0
 sphinx-book-theme>=1.0.0
-matplotlib
 numpy
 sphinx-design
 pydata-sphinx-theme==0.15.4

@@ -1,0 +1,13 @@
+services:
+  lulc-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: psd-lulc-jatim:latest
+    container_name: psd_lulc_jatim_app
+    restart: unless-stopped
+    ports:
+      - "8059:8059"
+    environment:
+      - PORT=8059
+      - PYTHONUNBUFFERED=1

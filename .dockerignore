@@ -1,0 +1,24 @@
+# Abaikan direktori besar & file non-runtime agar context Docker ringan (~2.3 MB)
+.git
+.github
+.devcontainer
+.vscode
+_build
+_assets_wrapper
+_static
+assets
+data
+main
+team-projects
+uts/code
+uts/data
+uts/*.md
+*.md
+*.bib
+*.jpg
+*.yml
+!docker-compose.yml
+__pycache__
+**/__pycache__
+*.pyc
+*.pyo
